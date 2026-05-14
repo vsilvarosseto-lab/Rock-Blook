@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Rock Blook - Crystal Puzzle</title>
+    <meta name="description" content="Rock Blook - Um jogo de quebra-cabeça de blocos com temática de mineração e pedras preciosas">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="game-container">
+        <canvas id="gameCanvas"></canvas>
+
+        <!-- Start Screen -->
+        <div id="start-screen" class="overlay active">
+            <div class="overlay-content">
+                <div class="title-gems">💎✨💎</div>
+                <h1 class="game-title">ROCK<br>BLOOK</h1>
+                <p class="subtitle">Crystal Puzzle</p>
+                <div class="menu-buttons">
+                    <button id="btn-infinite" class="menu-btn primary">
+                        <span class="btn-icon">⛏️</span>
+                        <span class="btn-text">Modo Infinito</span>
+                    </button>
+                    <button id="btn-mission" class="menu-btn locked">
+                        <span class="btn-icon">🗺️</span>
+                        <span class="btn-text">Modo Aventura</span>
+                        <span class="coming-soon">EM BREVE</span>
+                    </button>
+                </div>
+                <div class="high-score-display">
+                    <span>🏆 Recorde: </span><span id="menu-high-score">0</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Game Over Overlay -->
+        <div id="game-over" class="overlay">
+            <div class="overlay-content">
+                <h2 class="game-over-title">GAME OVER</h2>
+                <div class="final-stats">
+                    <div class="stat-row">
+                        <div class="stat">
+                            <span class="stat-label">Pontuação</span>
+                            <span class="stat-value" id="final-score">0</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-label">Recorde</span>
+                            <span class="stat-value" id="final-high-score">0</span>
+                        </div>
+                    </div>
+                    <div class="stat-row">
+                        <div class="stat">
+                            <span class="stat-label">Linhas</span>
+                            <span class="stat-value" id="final-lines">0</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-label">Pepitas</span>
+                            <span class="stat-value gold" id="final-gold">0</span>
+                        </div>
+                    </div>
+                </div>
+                <div id="new-record" class="new-record hidden">⭐ NOVO RECORDE! ⭐</div>
+                <button id="btn-restart" class="menu-btn primary">
+                    <span class="btn-icon">🔄</span>
+                    <span class="btn-text">Jogar Novamente</span>
+                </button>
+                <button id="btn-menu" class="menu-btn secondary">
+                    <span class="btn-icon">🏠</span>
+                    <span class="btn-text">Menu</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="pieces.js"></script>
+    <script src="particles.js"></script>
+    <script src="audio.js"></script>
+    <script src="game.js"></script>
+</body>
+</html>
